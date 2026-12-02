@@ -1,0 +1,56 @@
+name: Flora & Co CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  validate:
+    name: Проверка кода и файлов
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Проверка наличия обязательных файлов
+        run: |
+          test -f index.html
+          test -f styles.css
+          test -f script.js
+
+      - name: Проверка синтаксиса JavaScript
+        run: node --check script.js
+
+      - name: Валидация HTML через htmlhint
+        run: npx --yes htmlhint index.html
+
+  deploy:
+    name: Публикация на GitHub Pages
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Настройка GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Загрузка артефакта сайта
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Развертывание на GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
