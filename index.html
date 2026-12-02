@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoommiFlow - Цветочный магазин</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">LoommiFlow</a>
+      <nav class="nav">
+        <a href="#catalog">Каталог</a>
+        <a href="#about">О нас</a>
+        <a href="#delivery">Доставка</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+        Корзина <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-tag">Свежие поставки каждое утро</span>
+          <h1>Авторские букеты для особенных моментов</h1>
+          <p>Собираем стильные цветочные композиции из отборных цветов и доставляем по городу за 60 минут.</p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Выбрать букет</a>
+            <a href="#custom-order" class="btn btn-secondary">Индивидуальный заказ</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="180" cy="180" r="160" fill="#fce8ed" />
+            <circle cx="180" cy="180" r="120" fill="#f9d2dc" />
+            <path d="M180 290 C180 220, 140 190, 125 140" stroke="#4a7c59" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M180 290 C180 210, 220 185, 235 135" stroke="#4a7c59" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M180 290 L180 115" stroke="#3b6648" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="145" cy="225" rx="26" ry="12" transform="rotate(-30 145 225)" fill="#5c946e"/>
+            <ellipse cx="215" cy="215" rx="26" ry="12" transform="rotate(30 215 215)" fill="#5c946e"/>
+            <circle cx="125" cy="135" r="34" fill="#f28482"/>
+            <circle cx="125" cy="135" r="14" fill="#f6bd60"/>
+            <circle cx="235" cy="130" r="36" fill="#e56b6f"/>
+            <circle cx="235" cy="130" r="15" fill="#f6bd60"/>
+            <circle cx="180" cy="105" r="42" fill="#d6456b"/>
+            <circle cx="180" cy="105" r="18" fill="#ffd166"/>
+            <polygon points="135,245 225,245 200,325 160,325" fill="#e6ccb2"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container features-grid">
+        <div class="feature-card">
+          <h3>Свежесть 100%</h3>
+          <p>Работаем напрямую с плантациями и обновляем витрину ежедневно.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Фото перед отправкой</h3>
+          <p>Пришлём снимок готового букета в мессенджер до выезда курьера.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Открытка в подарок</h3>
+          <p>Подпишем фирменную открытку с вашими тёплыми пожеланиями бесплатно.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <h2>Каталог букетов</h2>
+          <div class="filters" id="categoryFilters">
+            <button class="filter-btn active" data-category="all">Все</button>
+            <button class="filter-btn" data-category="roses">Розы</button>
+            <button class="filter-btn" data-category="peonies">Пионы</button>
+            <button class="filter-btn" data-category="author">Авторские</button>
+            <button class="filter-btn" data-category="boxes">В коробках</button>
+          </div>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="custom-order" id="custom-order">
+      <div class="container custom-order-box">
+        <div class="custom-text">
+          <h2>Нужен индивидуальный букет?</h2>
+          <p>Оставьте заявку — флорист свяжется с вами в течение 10 минут, подберёт цветы под ваш бюджет и повод.</p>
+        </div>
+        <form class="custom-form" id="customOrderForm">
+          <input type="text" name="name" placeholder="Ваше имя" required />
+          <input type="tel" name="phone" placeholder="+7 (___) ___-__-__" required />
+          <input type="text" name="budget" placeholder="Повод или бюджет (например, 5 000 ₽)" />
+          <button type="submit" class="btn btn-primary">Заказать звонок</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="info-section" id="about">
+      <div class="container info-grid">
+        <div>
+          <h2>О студии Flora &amp; Co</h2>
+          <p>Мы создаём современные букеты без лишней упаковки — акцентируем внимание на естественной красоте, фактуре и аромате живых цветов. Каждый заказ собирается вручную непосредственно перед отправкой.</p>
+        </div>
+        <div id="delivery">
+          <h2>Условия доставки</h2>
+          <ul class="delivery-list">
+            <li>Бесплатная доставка при заказе от 4 500 ₽.</li>
+            <li>Экспресс-доставка по городу — от 60 минут.</li>
+            <li>Бережная перевозка в аквабоксах и защитной упаковке.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo">Flora &amp; Co</div>
+        <p>Ежедневно с 08:00 до 22:00</p>
+      </div>
+      <div>
+        <p>Телефон: +7 (999) 123-45-67</p>
+        <p>Адрес: ул. Цветочная, 14</p>
+      </div>
+      <div class="copyright">&copy; 2026 Flora &amp; Co. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно корзины -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Ваша корзина</h3>
+        <button class="close-btn" id="closeCartBtn" aria-label="Закрыть">&times;</button>
+      </div>
+      <div class="modal-body" id="cartItemsContainer">
+        <p class="empty-cart">Корзина пока пуста</p>
+      </div>
+      <div class="modal-footer" id="cartFooter" style="display: none;">
+        <div class="cart-total">
+          <span>Итого:</span>
+          <strong id="cartTotalPrice">0 ₽</strong>
+        </div>
+        <form id="checkoutForm" class="checkout-form">
+          <input type="text" id="customerName" placeholder="Имя получателя или заказчика" required />
+          <input type="tel" id="customerPhone" placeholder="Телефон для связи" required />
+          <input type="text" id="customerAddress" placeholder="Адрес доставки" required />
+          <textarea id="cardMessage" rows="2" placeholder="Текст для бесплатной открытки (необязательно)"></textarea>
+          <button type="submit" class="btn btn-primary btn-full">Оформить заказ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
