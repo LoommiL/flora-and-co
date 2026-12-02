@@ -230,7 +230,7 @@ document.getElementById("customOrderForm").addEventListener("submit", (e) => {
   e.preventDefault();
   e.target.reset();
   showToast("Заявка принята! Флорист позвонит вам в течение 10 минут.");
-});
+
 
 renderProducts();
 updateCartUI();
